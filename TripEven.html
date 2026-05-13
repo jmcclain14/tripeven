@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripEven — Every trip ends even.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2d4a3e;
+    --forest-deep: #1f3329;
+    --sand: #f3ecdc;
+    --sand-light: #faf5e8;
+    --terracotta: #c2654a;
+    --terracotta-deep: #a14e36;
+    --clay: #d9b596;
+    --charcoal: #1a1a1a;
+    --muted: #6b6258;
+    --line: #d8cdb5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter Tight', sans-serif;
+    background: var(--sand);
+    color: var(--charcoal);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    background: rgba(243, 236, 220, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--forest-deep);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    position: relative;
+  }
+  .logo-mark::before,
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 3px;
+    background: var(--terracotta);
+    border-radius: 2px;
+  }
+  .logo-mark::before { top: 6px; }
+  .logo-mark::after { top: 13px; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .nav-cta {
+    background: var(--forest-deep);
+    color: var(--sand-light);
+    padding: 0.6rem 1.3rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--terracotta); transform: translateY(-1px); }
+
+  .hero {
+    min-height: 92vh;
+    padding: 9rem 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at top right, rgba(194, 101, 74, 0.08), transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(45, 74, 62, 0.06), transparent 50%),
+      var(--sand);
+  }
+
+  .hero-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--forest-deep);
+    margin-bottom: 1.75rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.25s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--terracotta);
+  }
+
+  .hero p.lead {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+
+  .btn-primary {
+    background: var(--forest-deep);
+    color: var(--sand-light);
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--terracotta); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(194, 101, 74, 0.25); }
+
+  .btn-secondary {
+    color: var(--forest-deep);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid var(--forest-deep);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+  .hero-visual {
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .receipt {
+    background: var(--sand-light);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.04),
+      0 20px 50px rgba(45, 74, 62, 0.12),
+      0 40px 80px rgba(45, 74, 62, 0.08);
+    transform: rotate(-2deg);
+    position: relative;
+    z-index: 2;
+    border: 1px solid var(--line);
+  }
+
+  .receipt-back {
+    position: absolute;
+    inset: 0;
+    background: var(--clay);
+    border-radius: 16px;
+    transform: rotate(3deg) translate(20px, 20px);
+    z-index: 1;
+    opacity: 0.6;
+  }
+
+  .receipt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--line);
+    margin-bottom: 1.25rem;
+  }
+
+  .receipt-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--forest-deep);
+  }
+
+  .receipt-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  .receipt-status {
+    background: var(--forest-deep);
+    color: var(--sand-light);
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .receipt-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.55rem 0;
+    font-size: 0.95rem;
+  }
+  .receipt-line .who { color: var(--charcoal); }
+  .receipt-line .amt { font-family: 'JetBrains Mono', monospace; color: var(--muted); }
+
+  .receipt-total {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .receipt-total .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .receipt-total .val {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--forest-deep);
+  }
+
+  .features {
+    padding: 6rem 2.5rem;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--forest-deep);
+    max-width: 720px;
+    margin: 0 auto 1.25rem;
+  }
+  .section-title em { font-style: italic; color: var(--terracotta); font-weight: 300; }
+
+  .section-lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .feature {
+    background: var(--sand-light);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 2rem 1.75rem;
+    transition: all 0.3s;
+  }
+  .feature:hover {
+    transform: translateY(-3px);
+    border-color: var(--terracotta);
+    box-shadow: 0 16px 32px rgba(45, 74, 62, 0.08);
+  }
+
+  .feature-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--terracotta);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .feature h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--forest-deep);
+    margin-bottom: 0.6rem;
+  }
+  .feature p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .demo-section {
+    padding: 6rem 2.5rem;
+    background: linear-gradient(180deg, var(--sand) 0%, var(--sand-light) 100%);
+  }
+
+  .demo-inner { max-width: 1180px; margin: 0 auto; }
+  .demo-header { text-align: center; margin-bottom: 3.5rem; }
+
+  .demo-app {
+    background: var(--sand-light);
+    border-radius: 28px;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.05),
+      0 25px 60px rgba(45, 74, 62, 0.12);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+
+  .demo-toolbar {
+    background: var(--forest-deep);
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--sand-light);
+  }
+  .demo-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .demo-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--terracotta);
+  }
+  .demo-toolbar-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .demo-trip-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+  }
+
+  .demo-body {
+    display: grid;
+    grid-template-columns: 320px 1fr 320px;
+    min-height: 580px;
+  }
+
+  .demo-panel { padding: 2rem 1.75rem; }
+  .demo-panel + .demo-panel { border-left: 1px solid var(--line); }
+
+  .panel-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--terracotta);
+    margin-bottom: 1.25rem;
+  }
+
+  .traveler-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .traveler-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: var(--sand);
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .traveler-chip:hover { border-color: var(--clay); }
+
+  .traveler-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sand-light);
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .traveler-name { font-size: 0.95rem; font-weight: 500; }
+  .traveler-remove {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: color 0.2s;
+    padding: 0 0.25rem;
+  }
+  .traveler-remove:hover { color: var(--terracotta-deep); }
+
+  .input-row { display: flex; gap: 0.5rem; }
+  .input-row input,
+  .form-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 0.95rem;
+    background: var(--sand-light);
+    color: var(--charcoal);
+    transition: border-color 0.2s;
+  }
+  .input-row input:focus,
+  .form-input:focus { outline: none; border-color: var(--terracotta); }
+
+  .btn-add {
+    background: var(--forest-deep);
+    color: var(--sand-light);
+    border: none;
+    border-radius: 10px;
+    padding: 0 1.1rem;
+    cursor: pointer;
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: background 0.2s;
+  }
+  .btn-add:hover { background: var(--terracotta); }
+
+  .expense-form {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 0.95rem;
+    background: var(--sand-light);
+    color: var(--charcoal);
+    cursor: pointer;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 0.5rem;
+  }
+
+  .btn-log {
+    background: var(--terracotta);
+    color: var(--sand-light);
+    border: none;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-log:hover { background: var(--terracotta-deep); }
+
+  .expense-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+  .expense-list::-webkit-scrollbar { width: 6px; }
+  .expense-list::-webkit-scrollbar-track { background: transparent; }
+  .expense-list::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+  .expense-item {
+    background: var(--sand);
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 3px solid var(--terracotta);
+  }
+  .expense-info { flex: 1; min-width: 0; }
+  .expense-desc {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .expense-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .expense-amount {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    color: var(--forest-deep);
+    font-size: 0.95rem;
+    margin-left: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .summary-stat {
+    padding: 1rem;
+    background: var(--sand);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+  }
+  .summary-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .summary-stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--forest-deep);
+  }
+
+  .btn-settle {
+    width: 100%;
+    background: var(--forest-deep);
+    color: var(--sand-light);
+    border: none;
+    padding: 1rem;
+    border-radius: 12px;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin: 0.75rem 0 1.25rem;
+    letter-spacing: 0.02em;
+  }
+  .btn-settle:hover {
+    background: var(--terracotta);
+    transform: translateY(-1px);
+  }
+  .btn-settle:disabled {
+    background: var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .settlement-results {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .settlement-line {
+    background: var(--sand-light);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 0.92rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    animation: slideIn 0.4s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .settlement-line strong { color: var(--terracotta-deep); font-weight: 600; }
+  .settlement-arrow { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+  .settlement-line .amount {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--forest-deep);
+    font-weight: 500;
+  }
+
+  .even-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+  }
+  .even-state .symbol {
+    font-size: 2.5rem;
+    color: var(--terracotta);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-style: normal;
+  }
+
+  .empty-msg {
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem;
+    font-style: italic;
+  }
+
+  footer {
+    background: var(--forest-deep);
+    color: var(--sand-light);
+    padding: 3rem 2.5rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(243, 236, 220, 0.15);
+  }
+  .footer-brand .logo { color: var(--sand-light); margin-bottom: 0.6rem; }
+  .footer-tag {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: rgba(243, 236, 220, 0.7);
+    font-size: 1.05rem;
+  }
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 1.5rem auto 0;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(243, 236, 220, 0.5);
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .demo-body { grid-template-columns: 1fr; }
+    .demo-panel + .demo-panel { border-left: none; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.25rem 4rem; }
+    .features, .demo-section { padding: 4rem 1.25rem; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; }
+    .hero-ctas { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><span class="logo-mark"></span>TripEven</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#demo">Demo</a></li>
+  </ul>
+  <a href="#demo" class="nav-cta">Try the demo</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Every trip<br>ends <em>even.</em></h1>
+      <p class="lead">TripEven is the shared financial account that funds your trip, splits expenses fairly, and settles itself when you get home. No more chasing Venmo requests.</p>
+      <div class="hero-ctas">
+        <a href="#demo" class="btn-primary">Try the demo →</a>
+        <a href="#features" class="btn-secondary">Learn more</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="receipt-back"></div>
+      <div class="receipt">
+        <div class="receipt-header">
+          <div>
+            <div class="receipt-title">Lisbon, Spring '26</div>
+            <div class="receipt-subtitle">Settled · Mar 21</div>
+          </div>
+          <div class="receipt-status">Even</div>
+        </div>
+        <div class="receipt-line"><span class="who">Maya covered</span><span class="amt">$1,240.00</span></div>
+        <div class="receipt-line"><span class="who">Jordan covered</span><span class="amt">$820.50</span></div>
+        <div class="receipt-line"><span class="who">Priya covered</span><span class="amt">$640.00</span></div>
+        <div class="receipt-line"><span class="who">Sam covered</span><span class="amt">$295.00</span></div>
+        <div class="receipt-total">
+          <span class="label">Per person</span>
+          <span class="val">$748.88</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="features-header">
+    <div class="section-eyebrow">Why TripEven</div>
+    <h2 class="section-title">A real financial product —<br>not a <em>calculator.</em></h2>
+    <p class="section-lead">Splitwise tracks what you owe. TripEven actually handles the money.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-num">01</div>
+      <h3>Shared pool</h3>
+      <p>Everyone chips in to a trip account upfront. No friend stuck fronting thousands on their personal card.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">02</div>
+      <h3>Smart splits</h3>
+      <p>Tag who consumed what. Drinkers cover the bar tab. Light eaters don't subsidize the steakhouse.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">03</div>
+      <h3>Auto-settle</h3>
+      <p>Trip ends, money moves. No awkward Venmo requests a week later. Everyone leaves even.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" id="demo">
+  <div class="demo-inner">
+    <div class="demo-header">
+      <h2 class="section-title">See it <em>settle.</em></h2>
+      <p class="section-lead">Add travelers, log expenses, hit Settle. The math does itself.</p>
+    </div>
+
+    <div class="demo-app">
+      <div class="demo-toolbar">
+        <div class="demo-toolbar-left">
+          <span class="demo-dot"></span>
+          <span class="demo-toolbar-title">Trip Ledger</span>
+        </div>
+        <span class="demo-trip-name">ACTIVE TRIP</span>
+      </div>
+
+      <div class="demo-body">
+        <div class="demo-panel">
+          <div class="panel-title">Travelers</div>
+          <div class="traveler-list" id="travelerList"></div>
+          <div class="input-row">
+            <input type="text" id="newTraveler" placeholder="Add a name" maxlength="20">
+            <button class="btn-add" onclick="addTraveler()">+</button>
+          </div>
+        </div>
+
+        <div class="demo-panel">
+          <div class="panel-title">Expenses</div>
+          <div class="expense-form">
+            <input type="text" class="form-input" id="expDesc" placeholder="What was it? (dinner, hotel, etc.)" maxlength="40">
+            <div class="form-row">
+              <select class="form-select" id="expPayer">
+                <option value="">Who paid?</option>
+              </select>
+              <input type="number" class="form-input" id="expAmount" placeholder="$0.00" min="0" step="0.01">
+            </div>
+            <button class="btn-log" onclick="logExpense()">Log expense</button>
+          </div>
+          <div class="expense-list" id="expenseList">
+            <div class="empty-msg">No expenses yet. Log one above.</div>
+          </div>
+        </div>
+
+        <div class="demo-panel">
+          <div class="panel-title">Settlement</div>
+          <div class="summary-stat">
+            <div class="summary-stat-label">Trip total</div>
+            <div class="summary-stat-value" id="totalSpend">$0.00</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-label">Per person</div>
+            <div class="summary-stat-value" id="perPerson">$0.00</div>
+          </div>
+          <button class="btn-settle" id="settleBtn" onclick="settle()" disabled>Settle Trip →</button>
+          <div class="settlement-results" id="settlementResults"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-mark"></span>TripEven</div>
+      <p class="footer-tag">The group account that settles itself.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TripEven</span>
+    <span>All rights reserved</span>
+  </div>
+</footer>
+
+<script>
+  let travelers = [];
+  let expenses = [];
+  const palette = ['#2d4a3e', '#c2654a', '#a14e36', '#6b7d4a', '#8b5a3c', '#4a6b5e', '#a36b3b', '#7a4a4a'];
+
+  function addTraveler(name) {
+    const input = document.getElementById('newTraveler');
+    const value = (name || input.value).trim();
+    if (!value) return;
+    if (travelers.some(t => t.name.toLowerCase() === value.toLowerCase())) {
+      input.value = '';
+      return;
+    }
+    travelers.push({
+      id: Date.now() + Math.random(),
+      name: value,
+      color: palette[travelers.length % palette.length],
+      initial: value.charAt(0).toUpperCase()
+    });
+    if (!name) input.value = '';
+    renderTravelers();
+    refreshPayerOptions();
+    updateSummary();
+    clearSettlement();
+  }
+
+  function removeTraveler(id) {
+    travelers = travelers.filter(t => t.id !== id);
+    expenses = expenses.filter(e => e.payerId !== id);
+    renderTravelers();
+    renderExpenses();
+    refreshPayerOptions();
+    updateSummary();
+    clearSettlement();
+  }
+
+  function renderTravelers() {
+    const list = document.getElementById('travelerList');
+    if (travelers.length === 0) {
+      list.innerHTML = '<div class="empty-msg">Add your crew to get started.</div>';
+      return;
+    }
+    list.innerHTML = travelers.map(t => `
+      <div class="traveler-chip">
+        <div class="traveler-info">
+          <div class="avatar" style="background:${t.color}">${t.initial}</div>
+          <div class="traveler-name">${escapeHtml(t.name)}</div>
+        </div>
+        <button class="traveler-remove" onclick="removeTraveler(${t.id})" title="Remove">×</button>
+      </div>
+    `).join('');
+  }
+
+  function refreshPayerOptions() {
+    const select = document.getElementById('expPayer');
+    select.innerHTML = '<option value="">Who paid?</option>' +
+      travelers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+  }
+
+  function logExpense() {
+    const desc = document.getElementById('expDesc').value.trim();
+    const payerId = document.getElementById('expPayer').value;
+    const amount = parseFloat(document.getElementById('expAmount').value);
+
+    if (!desc || !payerId || isNaN(amount) || amount <= 0) {
+      flashInvalid();
+      return;
+    }
+
+    const payer = travelers.find(t => t.id == payerId);
+    expenses.push({
+      id: Date.now(),
+      desc,
+      payerId: payer.id,
+      payerName: payer.name,
+      payerColor: payer.color,
+      amount
+    });
+
+    document.getElementById('expDesc').value = '';
+    document.getElementById('expAmount').value = '';
+    document.getElementById('expPayer').value = '';
+
+    renderExpenses();
+    updateSummary();
+    clearSettlement();
+  }
+
+  function flashInvalid() {
+    const btn = document.querySelector('.btn-log');
+    btn.style.background = 'var(--terracotta-deep)';
+    btn.textContent = 'Fill in all fields';
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.textContent = 'Log expense';
+    }, 1200);
+  }
+
+  function renderExpenses() {
+    const list = document.getElementById('expenseList');
+    if (expenses.length === 0) {
+      list.innerHTML = '<div class="empty-msg">No expenses yet. Log one above.</div>';
+      return;
+    }
+    list.innerHTML = expenses.slice().reverse().map(e => `
+      <div class="expense-item" style="border-left-color:${e.payerColor}">
+        <div class="expense-info">
+          <div class="expense-desc">${escapeHtml(e.desc)}</div>
+          <div class="expense-meta">${escapeHtml(e.payerName)} paid</div>
+        </div>
+        <div class="expense-amount">$${e.amount.toFixed(2)}</div>
+      </div>
+    `).join('');
+  }
+
+  function updateSummary() {
+    const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+    const per = travelers.length > 0 ? total / travelers.length : 0;
+    document.getElementById('totalSpend').textContent = '$' + total.toFixed(2);
+    document.getElementById('perPerson').textContent = '$' + per.toFixed(2);
+    document.getElementById('settleBtn').disabled = !(travelers.length >= 2 && expenses.length >= 1);
+  }
+
+  function clearSettlement() {
+    document.getElementById('settlementResults').innerHTML = '';
+  }
+
+  function settle() {
+    if (travelers.length < 2 || expenses.length === 0) return;
+
+    const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+    const fairShare = total / travelers.length;
+
+    const balances = travelers.map(t => {
+      const paid = expenses
+        .filter(e => e.payerId === t.id)
+        .reduce((sum, e) => sum + e.amount, 0);
+      return { ...t, paid, balance: paid - fairShare };
+    });
+
+    const debtors = balances.filter(b => b.balance < -0.01)
+      .map(b => ({ ...b, balance: -b.balance }))
+      .sort((a, b) => b.balance - a.balance);
+    const creditors = balances.filter(b => b.balance > 0.01)
+      .sort((a, b) => b.balance - a.balance);
+
+    const transfers = [];
+    let i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      const amount = Math.min(debtors[i].balance, creditors[j].balance);
+      transfers.push({
+        from: debtors[i].name,
+        to: creditors[j].name,
+        amount
+      });
+      debtors[i].balance -= amount;
+      creditors[j].balance -= amount;
+      if (debtors[i].balance < 0.01) i++;
+      if (creditors[j].balance < 0.01) j++;
+    }
+
+    const results = document.getElementById('settlementResults');
+    if (transfers.length === 0) {
+      results.innerHTML = `
+        <div class="even-state">
+          <span class="symbol">=</span>
+          Everyone's already even.
+        </div>
+      `;
+    } else {
+      results.innerHTML = transfers.map((tr, idx) => `
+        <div class="settlement-line" style="animation-delay:${idx * 0.08}s">
+          <div>
+            <strong>${escapeHtml(tr.from)}</strong>
+            <span class="settlement-arrow"> → </span>
+            <strong style="color:var(--forest-deep)">${escapeHtml(tr.to)}</strong>
+          </div>
+          <div class="amount">$${tr.amount.toFixed(2)}</div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  document.getElementById('newTraveler').addEventListener('keypress', e => {
+    if (e.key === 'Enter') addTraveler();
+  });
+  document.getElementById('expAmount').addEventListener('keypress', e => {
+    if (e.key === 'Enter') logExpense();
+  });
+
+  ['Maya', 'Jordan', 'Priya', 'Sam'].forEach(n => addTraveler(n));
+  [
+    { desc: 'Airbnb (5 nights)', payerName: 'Maya', amount: 1240 },
+    { desc: 'Dinner — Time Out Market', payerName: 'Jordan', amount: 220 },
+    { desc: 'Rental car', payerName: 'Jordan', amount: 600.50 },
+    { desc: 'Pastéis de Belém run', payerName: 'Priya', amount: 38 },
+    { desc: 'Sintra day trip', payerName: 'Priya', amount: 602 },
+    { desc: 'Final night drinks', payerName: 'Sam', amount: 295 }
+  ].forEach(e => {
+    const payer = travelers.find(t => t.name === e.payerName);
+    if (payer) {
+      expenses.push({
+        id: Date.now() + Math.random(),
+        desc: e.desc,
+        payerId: payer.id,
+        payerName: payer.name,
+        payerColor: payer.color,
+        amount: e.amount
+      });
+    }
+  });
+  renderExpenses();
+  updateSummary();
+</script>
+
+</body>
+</html>
